@@ -1,0 +1,22 @@
+name: http-env-test
+on: workflow_dispatch
+
+# Need ID token write permission to use OIDC
+permissions:
+  id-token: write
+jobs:
+  run_job_with_aws:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure AWS Credentials
+        uses: lehmanmj/configure-aws-credentials@proxy-env-test
+        with:
+          role-to-assume: arn:aws:iam::884348119369:role/oidc-testing-for-new-test-repo
+          aws-region: us-west-2
+          http-proxy: 'asdf-my-explicit-proxy'
+        env:
+          HTTP_PROXY: 'my-env-proxy'
+      - name: Additional steps
+        run: |
+          # Your commands that require AWS credentials
+          aws sts get-caller-identity
