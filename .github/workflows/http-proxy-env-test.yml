@@ -11,11 +11,11 @@ jobs:
       - name: Configure AWS Credentials
         uses: lehmanmj/configure-aws-credentials@proxy-env-test
         with:
-          role-to-assume: arn:aws:iam::884348119369:role/oidc-testing-for-new-test-repo
           aws-region: us-west-2
           http-proxy: 'asdf-my-explicit-proxy'
         env:
           HTTP_PROXY: 'my-env-proxy'
+          ROLE_TO_ASSUME: 'arn:aws:iam::884348119369:role/oidc-testing-for-new-test-repo'
       - name: Additional steps
         run: |
           # Your commands that require AWS credentials
